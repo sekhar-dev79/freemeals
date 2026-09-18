@@ -1,0 +1,4 @@
+import { Menu, ShieldCheck, Utensils, X } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import { useState } from 'react';
+export function PublicHeader(){const [open,setOpen]=useState(false);return <header className="site-header"><div className="app-shell header-inner"><Link className="brand" to="/"><span className="brand-mark"><Utensils size={22}/></span>FreeMeals</Link><nav className={open?'desktop-nav mobile-open':'desktop-nav'}><NavLink to="/explore">Explore</NavLink><NavLink to="/add">Add a meal</NavLink><NavLink to="/reports">Report an issue</NavLink><NavLink to="/about">About</NavLink><NavLink className="admin-nav-link" to="/admin"><ShieldCheck size={15}/>Admin</NavLink></nav><button className="menu-button" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button></div></header>}

@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { AlertTriangle, Check, X } from 'lucide-react';
+
+export function ConfirmDialog({open,title,description,confirmLabel='Confirm',danger=false,onConfirm,onClose,requireAcknowledgement=false}:{open:boolean;title:string;description:string;confirmLabel?:string;danger?:boolean;onConfirm:()=>void;onClose:()=>void;requireAcknowledgement?:boolean}){const [acknowledged,setAcknowledged]=useState(false);
+  if(!open)return null;
+  return <div className="dialog-backdrop" role="presentation"><section className="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><button className="dialog-close" onClick={onClose} aria-label="Close dialog"><X size={18}/></button><div className={danger?'dialog-icon danger':'dialog-icon'}>{danger?<AlertTriangle size={21}/>:<Check size={21}/>}</div><h2 id="dialog-title">{title}</h2><p>{description}</p>{requireAcknowledgement&&<label className="dialog-check"><input type="checkbox" checked={acknowledged} onChange={event=>setAcknowledged(event.target.checked)}/><span>I confirm this information is true and publicly available.</span></label>}<div className="dialog-actions"><button className="dialog-secondary" onClick={onClose}>Cancel</button><button disabled={requireAcknowledgement&&!acknowledged} className={danger?'dialog-danger':'dialog-primary'} onClick={onConfirm}>{confirmLabel}</button></div></section></div>;
+}

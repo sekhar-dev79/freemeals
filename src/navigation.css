@@ -1,0 +1,1 @@
+.desktop-nav .admin-nav-link{display:inline-flex;align-items:center;gap:5px;border:1px solid #e5dcd1;border-radius:7px;padding:7px 9px;color:#675e54}.desktop-nav .admin-nav-link:hover{border-color:#d6947f;color:#cc5736}@media(max-width:720px){.desktop-nav .admin-nav-link{border:0;padding:0}.desktop-nav.mobile-open .admin-nav-link{display:inline-flex;align-items:center;gap:7px}}

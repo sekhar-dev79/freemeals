@@ -1,0 +1,12 @@
+create type meal_category as enum ('vinayaka_chavithi','temple_annadhanam','community_meal','ngo_distribution','charity_meal','festival_meal','other');
+create type meal_status as enum ('pending','approved','rejected','expired');
+create table public.meals (id uuid primary key default gen_random_uuid(), title text not null check (char_length(title) between 3 and 140), description text, organizer_name text, category meal_category not null, address text not null, area text, city text not null, state text, country text not null default 'India', latitude double precision not null check(latitude between -90 and 90), longitude double precision not null check(longitude between -180 and 180), event_date date not null, start_time time not null, end_time time, contact_phone text, website_url text check(website_url is null or website_url ~* '^https?://'), image_url text, status meal_status not null default 'pending', source_type text not null default 'community' check(source_type in ('community','organizer','admin')), is_verified boolean not null default false, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+create table public.meal_reports (id uuid primary key default gen_random_uuid(), meal_id uuid not null references public.meals(id) on delete cascade, reason text not null, description text, created_at timestamptz not null default now(), status text not null default 'pending' check(status in ('pending','reviewed','resolved','dismissed')));
+create index meals_status_date_idx on public.meals(status,event_date); create index meals_category_idx on public.meals(category); create index meals_city_idx on public.meals(city);
+alter table public.meals enable row level security; alter table public.meal_reports enable row level security;
+create policy "Anyone can read approved meals" on public.meals for select using (status='approved');
+create policy "Anyone can submit pending meals" on public.meals for insert with check (status='pending' and source_type='community' and is_verified=false);
+create policy "Anyone can report meals" on public.meal_reports for insert with check (true);
+-- Admin policies should be added using a custom JWT claim (for example, app_metadata.role = 'admin'):
+-- create policy "Admins manage meals" on public.meals for all using ((auth.jwt()->'app_metadata'->>'role')='admin');
+-- create policy "Admins read reports" on public.meal_reports for select using ((auth.jwt()->'app_metadata'->>'role')='admin');
