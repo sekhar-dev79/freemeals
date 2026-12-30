@@ -3,14 +3,17 @@ import type { NextConfig } from 'next';
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.VITE_SUPABASE_URL ?? '';
 
 // Inline scripts are allowed because static pages can't carry a per-request nonce. Everything
-// else is limited to this site, the database and OpenStreetMap's address search.
+// else is limited to this site, the database and OpenStreetMap's address search. The blob and
+// wasm entries are for the tools, which work on files inside the browser.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "font-src 'self'",
-  `connect-src 'self' https://nominatim.openstreetmap.org ${supabaseUrl && new URL(supabaseUrl).origin}`.trim(),
+  "font-src 'self' data: blob:",
+  "media-src 'self' blob:",
+  "worker-src 'self' blob:",
+  `connect-src 'self' blob: data: https://nominatim.openstreetmap.org ${supabaseUrl && new URL(supabaseUrl).origin}`.trim(),
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
@@ -35,7 +38,7 @@ const config: NextConfig = {
         { key: 'Content-Security-Policy', value: contentSecurityPolicy },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'Permissions-Policy', value: 'geolocation=(self), camera=(), microphone=(), payment=()' },
+        { key: 'Permissions-Policy', value: 'geolocation=(self), camera=(), microphone=(self), payment=()' },
         { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
       ],
     },

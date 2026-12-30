@@ -12,7 +12,7 @@ const latin = Anek_Latin({ subsets: ['latin'], axes: ['wdth'], variable: '--font
 const telugu = Anek_Telugu({ subsets: ['telugu'], variable: '--font-telugu', preload: false });
 const devanagari = Anek_Devanagari({ subsets: ['devanagari'], variable: '--font-devanagari', preload: false });
 
-const description = 'Find free meals near you in India. Free tools for students that run in your browser are on the way.';
+const description = 'Find free meals near you in India, and use free tools for students that run in your browser.';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: free meals, free tools and free help`, template: `%s | ${SITE.name}` },

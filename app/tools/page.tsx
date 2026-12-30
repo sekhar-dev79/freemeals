@@ -1,32 +1,25 @@
 import type { Metadata } from 'next';
-import { SectionHero } from '@/components/SectionHero';
-import { TOOLS, TOOL_CATEGORIES, type ToolCategory } from '@/lib/tools/registry';
+import { TOOLS, CATEGORIES, toolHref, toolLinks } from '@/lib/tools/registry';
+import { ToolCard } from '@/components/tools/ToolCard';
+import { TOOL_CATEGORIES } from '@/lib/tools/types';
+import { ToolIndex } from './ToolIndex';
 
 export const metadata: Metadata = {
   title: 'Free tools for students',
-  description: 'Free PDF, image and text tools for students that run in your browser. Being built now.',
+  description: `${TOOLS.length} free tools for students: PDF, image, text and more. They run in your browser, so your files stay on your device.`,
   alternates: { canonical: '/tools' },
 };
 
 export default function ToolsPage() {
   return (
-    <div data-accent="tools">
-      <SectionHero title="Free tools for students" intro="We are building these now, so none of them are ready to use yet. They will run in your browser, so your files stay on your device." />
-      <div className="wrap section">
-        {(Object.keys(TOOL_CATEGORIES) as ToolCategory[]).map((category) => (
-          <section className="tool-group" key={category} aria-labelledby={category}>
-            <div>
-              <h2 id={category}>{TOOL_CATEGORIES[category].name}</h2>
-              <p className="muted">{TOOL_CATEGORIES[category].description}</p>
-            </div>
-            <ul className="tool-list">
-              {TOOLS.filter((tool) => tool.category === category).map((tool) => (
-                <li key={tool.id}><strong>{tool.name}</strong><span className="muted">{tool.description}</span></li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+    <div className="wrap tools-index">
+      <h1>Free tools for students</h1>
+      <p>No sign-up and nothing to install. The tools run in your browser, so your files stay on your device.</p>
+      <ToolIndex
+        tools={toolLinks()}
+        cards={Object.fromEntries(TOOLS.map((tool) => [toolHref(tool), <ToolCard key={tool.id} tool={tool} href={toolHref(tool)} />]))}
+        categories={CATEGORIES.map((category) => ({ slug: category, ...TOOL_CATEGORIES[category] }))}
+      />
     </div>
   );
 }

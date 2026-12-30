@@ -8,11 +8,10 @@ import { listMeals } from '@/lib/meals/data';
 import { DEFAULT_FILTERS, filterMeals } from '@/lib/meals/filter';
 import type { Meal } from '@/lib/meals/types';
 import { requestTime } from '@/lib/request-time';
-import { TOOLS } from '@/lib/tools/registry';
+import { ToolCard } from '@/components/tools/ToolCard';
+import { popularTools, toolHref } from '@/lib/tools/registry';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
-
-const HOME_TOOLS = ['pdf-merge', 'pdf-compress', 'image-resize', 'text-counter'];
 
 async function MealsNow() {
   const now = await requestTime();
@@ -60,7 +59,7 @@ export default function HomePage() {
         </Link>
         <Link href="/tools" className="door" data-accent="tools">
           <h2>Free tools for students</h2>
-          <p>PDF, image and text tools that will run on your own device, with no sign-up. Coming soon.</p>
+          <p>PDF, image and text tools that run on your own device, with no sign-up.</p>
           <span className="door-go">See the tools <ArrowRight aria-hidden="true" /></span>
         </Link>
       </div>
@@ -73,13 +72,11 @@ export default function HomePage() {
       </section>
       <section className="wrap section" data-accent="tools" aria-labelledby="tools" style={{ paddingTop: 0 }}>
         <div className="section-head">
-          <h2 id="tools">Tools coming first</h2>
-          <Link className="text-link" href="/tools">All planned tools</Link>
+          <h2 id="tools">Popular tools</h2>
+          <Link className="text-link" href="/tools">All tools</Link>
         </div>
-        <ul className="tool-list">
-          {TOOLS.filter((tool) => HOME_TOOLS.includes(tool.id)).map((tool) => (
-            <li key={tool.id}><strong>{tool.name}</strong><span className="muted">{tool.description}</span></li>
-          ))}
+        <ul className="tool-cards">
+          {popularTools().map((tool) => <li key={tool.id}><ToolCard tool={tool} href={toolHref(tool)} /></li>)}
         </ul>
       </section>
       <section className="wrap section" aria-labelledby="what" style={{ paddingTop: 0 }}>

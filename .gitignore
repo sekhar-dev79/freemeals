@@ -1,5 +1,8 @@
 node_modules/
 .next/
+public/vendor/
+test-results/
+playwright-report/
 next-env.d.ts
 .env
 .env.local
