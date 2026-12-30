@@ -1,5 +1,4 @@
 import type { LucideIcon } from 'lucide-react';
-import type { ComponentType } from 'react';
 
 export const TOOL_CATEGORIES = {
   pdf: { name: 'PDF', description: 'Combine, split, shrink and convert PDF files.' },
@@ -35,6 +34,5 @@ export interface Tool {
   faq: [question: string, answer: string][];
   /** Limits worth knowing before starting. */
   limits: string;
-  load: () => Promise<{ default: ComponentType }>;
 }
 export type ToolDefinition = Omit<Tool, 'id'>;

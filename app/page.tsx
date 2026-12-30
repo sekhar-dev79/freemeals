@@ -59,8 +59,13 @@ export default function HomePage() {
         </Link>
         <Link href="/tools" className="door" data-accent="tools">
           <h2>Free tools for students</h2>
-          <p>PDF, image and text tools that run on your own device, with no sign-up.</p>
+          <p>PDF, image, study and maths tools that run on your own device, with no sign-up.</p>
           <span className="door-go">See the tools <ArrowRight aria-hidden="true" /></span>
+        </Link>
+        <Link href="/resources" className="door slim" data-accent="resources">
+          <h2>Free resources</h2>
+          <p>Courses, textbooks, software and scholarships from official sites, picked and checked.</p>
+          <span className="door-go">Browse resources <ArrowRight aria-hidden="true" /></span>
         </Link>
       </div>
       <section className="wrap section" data-accent="food" aria-labelledby="now">

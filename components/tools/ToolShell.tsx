@@ -4,10 +4,10 @@ import { relatedTools, toolHref } from '@/lib/tools/registry';
 import { TOOL_CATEGORIES, type Tool } from '@/lib/tools/types';
 import { ToolCard } from './ToolCard';
 import { ToolFrame } from './ToolFrame';
+import { ToolRunner } from './ToolRunner';
 
 /** The layout every tool page shares. */
-export async function ToolShell({ tool }: { tool: Tool }) {
-  const { default: Component } = await tool.load();
+export function ToolShell({ tool }: { tool: Tool }) {
   return (
     <>
       <div className="wrap tool-page">
@@ -19,7 +19,7 @@ export async function ToolShell({ tool }: { tool: Tool }) {
           <span className="badge"><MonitorCheck size={18} aria-hidden="true" />Runs in your browser</span>
         </div>
         <p>{tool.description}</p>
-        <div className="tool"><ToolFrame><Component /></ToolFrame></div>
+        <div className="tool"><ToolFrame><ToolRunner id={tool.id} /></ToolFrame></div>
       </div>
       {/* Ad slot: "tool-below-result". Reserved and empty. Add nothing here without the owner's approval. */}
       <div className="wrap tool-notes">

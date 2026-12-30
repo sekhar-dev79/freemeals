@@ -16,7 +16,6 @@ export const TEXT_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'No fixed limit. Very long texts, such as whole books, may slow down typing.',
-    load: () => import('@/tools/text/Counter'),
   },
   {
     category: 'text', slug: 'case', name: 'Case converter', icon: CaseSensitive,
@@ -30,7 +29,6 @@ export const TEXT_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'No fixed limit. Scripts without capital letters, such as Telugu, stay the same.',
-    load: () => import('@/tools/text/CaseConverter'),
   },
   {
     category: 'text', slug: 'duplicate-lines', name: 'Remove duplicate lines', icon: ListX,
@@ -44,7 +42,6 @@ export const TEXT_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'No fixed limit.',
-    load: () => import('@/tools/text/DuplicateLines'),
   },
   {
     category: 'text', slug: 'find-replace', name: 'Find and replace', icon: Replace,
@@ -58,7 +55,6 @@ export const TEXT_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'Patterns use JavaScript’s regular expressions and are stopped after two seconds.',
-    load: () => import('@/tools/text/FindReplace'),
   },
   {
     category: 'text', slug: 'lorem-ipsum', name: 'Lorem ipsum generator', icon: Pilcrow,
@@ -71,6 +67,5 @@ export const TEXT_TOOLS: ToolDefinition[] = [
       ['Is the text the same every time?', 'It always starts with the well-known “Lorem ipsum dolor sit amet”, and the rest is shuffled each time.'],
     ],
     limits: 'Up to 100 paragraphs, 500 sentences or 5,000 words at a time.',
-    load: () => import('@/tools/text/LoremIpsum'),
   },
 ];

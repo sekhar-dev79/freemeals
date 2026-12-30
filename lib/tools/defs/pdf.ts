@@ -17,7 +17,6 @@ export const PDF_TOOLS: ToolDefinition[] = [
       LOCKED,
     ],
     limits: 'PDF files up to 100 MB each. Bookmarks from the original files are not carried over.',
-    load: () => import('@/tools/pdf/Merge'),
   },
   {
     category: 'pdf', slug: 'split', name: 'Split PDF', icon: Scissors,
@@ -30,7 +29,6 @@ export const PDF_TOOLS: ToolDefinition[] = [
       PRIVATE, LOCKED,
     ],
     limits: 'One PDF up to 100 MB. Bookmarks are not carried over.',
-    load: () => import('@/tools/pdf/Split'),
   },
   {
     category: 'pdf', slug: 'compress', name: 'Compress PDF', icon: FileInput,
@@ -44,7 +42,6 @@ export const PDF_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'One PDF up to 100 MB. Pictures in CMYK, JPEG 2000 or fax formats are left as they are.',
-    load: () => import('@/tools/pdf/Compress'),
   },
   {
     category: 'pdf', slug: 'to-images', name: 'PDF to images', icon: FileImage,
@@ -57,7 +54,6 @@ export const PDF_TOOLS: ToolDefinition[] = [
       PRIVATE, LOCKED,
     ],
     limits: 'One PDF up to 100 MB. Very large pages at 300 dots per inch may be too much for some phones.',
-    load: () => import('@/tools/pdf/ToImages'),
   },
   {
     category: 'pdf', slug: 'from-images', name: 'Images to PDF', icon: Images,
@@ -71,7 +67,6 @@ export const PDF_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'JPG, PNG, WebP and AVIF pictures up to 50 MB each.',
-    load: () => import('@/tools/pdf/FromImages'),
   },
   {
     category: 'pdf', slug: 'rotate', name: 'Rotate PDF', icon: RotateCw,
@@ -84,7 +79,6 @@ export const PDF_TOOLS: ToolDefinition[] = [
       PRIVATE, LOCKED,
     ],
     limits: 'One PDF up to 100 MB.',
-    load: () => import('@/tools/pdf/Rotate'),
   },
   {
     category: 'pdf', slug: 'reorder', name: 'Reorder PDF pages', icon: ArrowDownUp,
@@ -97,6 +91,5 @@ export const PDF_TOOLS: ToolDefinition[] = [
       PRIVATE, LOCKED,
     ],
     limits: 'One PDF up to 100 MB. Bookmarks are not carried over.',
-    load: () => import('@/tools/pdf/Reorder'),
   },
 ];

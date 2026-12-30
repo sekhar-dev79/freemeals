@@ -8,7 +8,7 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
   {
     category: 'image', slug: 'compress', name: 'Compress image', icon: ImageDown,
     description: 'Make a photo or signature small enough for an online form, and compare it before you save.',
-    keywords: ['reduce', 'size', 'kb', 'smaller', 'photo', 'jpg', 'compress', 'signature', 'form', 'exam', 'upload'], input: 'One picture', output: 'A smaller picture', maxFileMb: 50,
+    keywords: ['reduce', 'shrink', 'size', 'kb', 'smaller', 'photo', 'jpg', 'compress', 'signature', 'form', 'exam', 'upload'], input: 'One picture', output: 'A smaller picture', maxFileMb: 50,
     steps: ['Add a picture.', 'Move the quality slider, or type the largest size the form allows.', 'Compare the size before and after.', 'Download the smaller picture.'],
     faq: [
       ['How do I get a photo under 50 KB?', 'Choose “Fit a size limit” and type 50. The tool lowers the quality first, and makes the picture smaller only if it has to.'],
@@ -17,7 +17,6 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: FORMATS,
-    load: () => import('@/tools/image/Compress'),
   },
   {
     category: 'image', slug: 'resize', name: 'Resize image', icon: Scaling,
@@ -31,7 +30,6 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: FORMATS,
-    load: () => import('@/tools/image/Resize'),
   },
   {
     category: 'image', slug: 'crop', name: 'Crop image', icon: Crop,
@@ -45,7 +43,6 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: FORMATS,
-    load: () => import('@/tools/image/Crop'),
   },
   {
     category: 'image', slug: 'convert', name: 'Convert image', icon: RefreshCw,
@@ -59,7 +56,6 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: FORMATS,
-    load: () => import('@/tools/image/Convert'),
   },
   {
     category: 'image', slug: 'remove-metadata', name: 'Remove photo metadata', icon: EyeOff,
@@ -73,6 +69,5 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
       PRIVATE,
     ],
     limits: 'JPG, PNG and WebP pictures up to 50 MB each.',
-    load: () => import('@/tools/image/RemoveMetadata'),
   },
 ];

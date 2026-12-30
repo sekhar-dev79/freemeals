@@ -1,5 +1,10 @@
+import { CALCULATOR_TOOLS } from './defs/calculators';
+import { DEVELOPER_TOOLS } from './defs/developer';
+import { DOCUMENT_TOOLS } from './defs/documents';
 import { IMAGE_TOOLS } from './defs/image';
+import { AUDIO_TOOLS, VIDEO_TOOLS } from './defs/media';
 import { PDF_TOOLS } from './defs/pdf';
+import { STUDY_TOOLS } from './defs/study';
 import { TEXT_TOOLS } from './defs/text';
 import { TOOL_CATEGORIES, type Tool, type ToolCategory } from './types';
 
@@ -7,7 +12,7 @@ import { TOOL_CATEGORIES, type Tool, type ToolCategory } from './types';
  * Every tool, defined once. The index, category pages, command palette, home page, related
  * links and sitemap all read this list. To add a tool, see "Add a tool" in the README.
  */
-export const TOOLS: Tool[] = [...PDF_TOOLS, ...IMAGE_TOOLS, ...TEXT_TOOLS].map((tool) => ({ ...tool, id: `${tool.category}-${tool.slug}` }));
+export const TOOLS: Tool[] = [...PDF_TOOLS, ...IMAGE_TOOLS, ...TEXT_TOOLS, ...CALCULATOR_TOOLS, ...STUDY_TOOLS, ...DEVELOPER_TOOLS, ...AUDIO_TOOLS, ...VIDEO_TOOLS, ...DOCUMENT_TOOLS].map((tool) => ({ ...tool, id: `${tool.category}-${tool.slug}` }));
 
 export const CATEGORIES = (Object.keys(TOOL_CATEGORIES) as ToolCategory[]).filter((category) => TOOLS.some((tool) => tool.category === category));
 export const toolsIn = (category: ToolCategory) => TOOLS.filter((tool) => tool.category === category);

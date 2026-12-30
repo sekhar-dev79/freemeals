@@ -8,5 +8,6 @@ export const SITE = {
 export const NAV = [
   { href: '/food', label: 'Free Meals', accent: 'food' },
   { href: '/tools', label: 'Free Tools', accent: 'tools' },
+  { href: '/resources', label: 'Free Resources', accent: 'resources' },
   { href: '/about', label: 'About', accent: 'brand' },
 ] as const;
