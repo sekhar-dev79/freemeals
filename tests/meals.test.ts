@@ -47,7 +47,7 @@ describe('filter links', () => {
 describe('toMeal', () => {
   const row: MealRow = {
     id: 'x', title: 'T', category: 'temple_annadhanam', description: null, organizer_name: null, address: 'A', city: 'C', pincode: null,
-    latitude: 1, longitude: 2, event_date: '2027-01-15', start_time: '12:00:00', end_time: null, approved_at: '2027-01-01T00:00:00Z', created_at: '2027-01-01T00:00:00Z',
+    latitude: 1, longitude: 2, event_date: '2027-01-15', start_time: '12:00:00', end_time: null, approved_at: '2027-01-01T00:00:00Z', created_at: '2027-01-01T00:00:00Z', status: 'approved',
   };
   it('reads a listing saved before the migration', () => expect(toMeal(row)).toMatchObject({ kind: 'annadhanam', startTime: '12:00', lastVerifiedAt: '2027-01-01T00:00:00Z', days: undefined }));
   it('never passes on private columns', () => expect(JSON.stringify(toMeal({ ...row, approved_by_email: 'secret', contact_phone: 'secret' } as MealRow))).not.toContain('secret'));

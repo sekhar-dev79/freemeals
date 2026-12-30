@@ -19,6 +19,7 @@ export interface MealRow {
   last_verified_at?: string | null;
   approved_at: string | null;
   created_at: string;
+  status: string;
   meal_contacts?: { contact: string } | null;
 }
 
@@ -47,5 +48,6 @@ export const toMeal = (row: MealRow): Meal => ({
   days: row.days_of_week ?? undefined,
   lastVerifiedAt: row.last_verified_at ?? row.approved_at ?? undefined,
   createdAt: row.created_at,
+  closed: row.status === 'expired' || undefined,
   contact: row.meal_contacts?.contact,
 });

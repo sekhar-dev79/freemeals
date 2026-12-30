@@ -27,6 +27,8 @@ export interface Meal {
   days?: number[];
   lastVerifiedAt?: string;
   createdAt: string;
+  /** An admin has marked this meal as no longer running. */
+  closed?: boolean;
   /** Only set when the organiser asked for it to be public. */
   contact?: string;
   /** Made-up listing used in local development. */

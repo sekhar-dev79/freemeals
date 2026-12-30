@@ -206,7 +206,12 @@ input[type='checkbox'], input[type='radio'] { width: 1.2rem; height: 1.2rem; mar
 /* ---------- Admin ---------- */
 .admin-row { display: grid; gap: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow-wrap: anywhere; }
 @media (min-width: 48rem) { .admin-row { grid-template-columns: 1fr auto; align-items: center; } }
+.admin-row h2 { margin-top: 0.4rem; font-size: var(--step-1); }
+.admin-row .button-row { max-width: 24rem; }
 .admin-list { display: grid; gap: 0.75rem; }
+.admin-status { margin-block: 0.75rem; }
+.admin-status:empty { margin: 0; }
+.button[aria-current] { background: var(--accent-soft); border-width: 2px; }
 .tag { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 0.4rem; background: var(--sunken); font-size: 0.9375rem; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {

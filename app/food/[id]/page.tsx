@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: PageProps<'/food/[id]'>): Pro
     title: `${meal.title}, ${meal.city}`,
     description: `Free meal in ${meal.city}: ${formatDays(meal.days) ?? formatDate(meal.eventDate)}, ${formatHours(meal)}. ${meal.address}.`,
     alternates: { canonical: `/food/${id}` },
+    robots: meal.closed ? { index: false } : undefined,
   };
 }
 
@@ -32,8 +33,8 @@ export default async function MealPage({ params }: PageProps<'/food/[id]'>) {
         <Link className="text-link" href="/food">All meals</Link>
         <h1>{meal.title}</h1>
         {meal.sample && <p className="sample">Sample, not a real meal</p>}
-        {state === 'active' && <p className="live">On now</p>}
-        {state === 'ended' && <p className="alert">This meal has finished.</p>}
+        {!meal.closed && state === 'active' && <p className="live">On now</p>}
+        {meal.closed ? <p className="alert">This meal is no longer running.</p> : state === 'ended' && <p className="alert">This meal has finished.</p>}
         {meal.description && <p>{meal.description}</p>}
       </div>
       <dl className="facts">
@@ -42,7 +43,7 @@ export default async function MealPage({ params }: PageProps<'/food/[id]'>) {
           <dt>When</dt>
           <dd>
             {formatDays(meal.days) ?? formatDay(meal.eventDate, now)}, {formatHours(meal)}
-            {meal.days && state === 'upcoming' && <div className="muted">Next: {formatDay(date, now)}</div>}
+            {!meal.closed && meal.days && state === 'upcoming' && <div className="muted">Next: {formatDay(date, now)}</div>}
           </dd>
         </div>
         <div><dt>Where</dt><dd>{meal.address}, {meal.city} {meal.pincode}<div><a className="text-link" href={mapUrl(meal)} target="_blank" rel="noreferrer">See it on a map</a></div></dd></div>
@@ -50,11 +51,11 @@ export default async function MealPage({ params }: PageProps<'/food/[id]'>) {
         {meal.contact && <div><dt>Contact</dt><dd>{meal.contact}</dd></div>}
         <div><dt>Last verified</dt><dd>{meal.lastVerifiedAt ? `Verified on ${formatTimestamp(meal.lastVerifiedAt)}` : 'Not recently verified'}</dd></div>
       </dl>
-      <p className="notice"><strong>Confirm timings with the organiser before you go.</strong></p>
-      <div className="button-row">
+      {!meal.closed && <p className="notice"><strong>Confirm timings with the organiser before you go.</strong></p>}
+      {meal.closed ? <Link className="button" href="/food" style={{ justifySelf: 'start' }}>Find another meal</Link> : <div className="button-row">
         <a className="button" href={directionsUrl(meal)} target="_blank" rel="noreferrer"><Directions size={20} aria-hidden="true" />Get directions</a>
         <MealActions id={meal.id} title={meal.title} />
-      </div>
+      </div>}
     </article>
   );
 }

@@ -3,6 +3,7 @@
 import { Flag, Share2 } from 'lucide-react';
 import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { Dialog } from '@/components/Dialog';
+import { Honeypot } from '@/components/Honeypot';
 import { reportMeal, type FormResult } from '@/lib/meals/actions';
 import { REPORT_REASONS } from '@/lib/meals/types';
 
@@ -68,6 +69,7 @@ export function MealActions({ id, title }: { id: string; title: string }) {
               <label htmlFor="description">Details (optional)</label>
               <textarea id="description" name="description" className="input" rows={3} maxLength={1000} />
             </div>
+            <Honeypot />
             {result && !result.ok && !errors && <p className="alert" role="alert">{result.message}</p>}
             <button className="button" disabled={sending}>{sending ? 'Sending…' : 'Send report'}</button>
           </form>
