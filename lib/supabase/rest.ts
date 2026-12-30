@@ -13,7 +13,7 @@ type Init = RequestInit & { next?: { revalidate: number; tags: string[] } };
 export const rest = <T>(path: string, init?: Init) => request<T>(SUPABASE_KEY, path, init);
 
 /** Runs one of the database functions that only this server may call. */
-export function serverRpc(name: 'submit_meal' | 'report_meal', params: Record<string, unknown>): Promise<void> {
+export function serverRpc(name: 'submit_meal' | 'report_meal' | 'send_contact_message', params: Record<string, unknown>): Promise<void> {
   const secret = process.env.SUPABASE_SECRET_KEY;
   if (!secret) throw new RestError('SUPABASE_SECRET_KEY is not set, so forms cannot be saved');
   return request(secret, `rpc/${name}`, { method: 'POST', body: JSON.stringify(params), cache: 'no-store' });

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: free meals, free tools and free help`, template: `%s | ${SITE.name}` },
   description,
-  openGraph: { siteName: SITE.name, type: 'website', locale: 'en_IN', images: ['/icon-512.png'] },
+  openGraph: { siteName: SITE.name, type: 'website', locale: 'en_IN', images: ['/og'] },
 };
 export const viewport: Viewport = {
   themeColor: [

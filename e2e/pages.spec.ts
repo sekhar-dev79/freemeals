@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { TOOLS, CATEGORIES, toolHref } from '../lib/tools/registry';
 import { expect, test } from './helpers';
 
-const paths = ['/', '/tools', ...CATEGORIES.map((category) => `/tools/${category}`), ...TOOLS.map(toolHref), '/resources', '/about', '/food/about', '/food/add'];
+const paths = ['/', '/tools', ...CATEGORIES.map((category) => `/tools/${category}`), ...TOOLS.map(toolHref), '/resources', '/contact', '/privacy', '/terms', '/about', '/food/about', '/food/add'];
 for (const path of paths)
   test(`${path} is accessible and fits the screen`, async ({ page }) => {
     await page.goto(path);

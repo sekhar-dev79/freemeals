@@ -7,6 +7,8 @@ import { getMeal } from '@/lib/meals/data';
 import { directionsUrl, mapUrl } from '@/lib/meals/distance';
 import { formatDate, formatDay, formatDays, formatHours, formatTimestamp, nextOccurrence } from '@/lib/meals/schedule';
 import { MEAL_KINDS } from '@/lib/meals/types';
+import { JsonLd, mealData } from '@/lib/seo/json-ld';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { requestTime } from '@/lib/request-time';
 import { MealActions } from './MealActions';
 
@@ -16,9 +18,12 @@ export async function generateMetadata({ params }: PageProps<'/food/[id]'>): Pro
   const { id } = await params;
   const meal = await loadMeal(id);
   return {
+    ...pageMetadata({
     title: `${meal.title}, ${meal.city}`,
     description: `Free meal in ${meal.city}: ${formatDays(meal.days) ?? formatDate(meal.eventDate)}, ${formatHours(meal)}. ${meal.address}.`,
-    alternates: { canonical: `/food/${id}` },
+    path: `/food/${id}`,
+    image: '/og/food',
+    }),
     robots: meal.closed ? { index: false } : undefined,
   };
 }
@@ -26,9 +31,11 @@ export async function generateMetadata({ params }: PageProps<'/food/[id]'>): Pro
 export default async function MealPage({ params }: PageProps<'/food/[id]'>) {
   const meal = await loadMeal((await params).id);
   const now = await requestTime();
-  const { state, date } = nextOccurrence(meal, now);
+  const occurrence = nextOccurrence(meal, now);
+  const { state, date } = occurrence;
   return (
     <article className="wrap narrow section detail">
+      {!meal.closed && !meal.sample && <JsonLd data={mealData(meal, occurrence)} />}
       <div className="stack">
         <Link className="text-link" href="/food">All meals</Link>
         <h1>{meal.title}</h1>

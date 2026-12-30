@@ -11,3 +11,12 @@ export const NAV = [
   { href: '/resources', label: 'Free Resources', accent: 'resources' },
   { href: '/about', label: 'About', accent: 'brand' },
 ] as const;
+
+/** Only in the footer. */
+export const FOOTER_NAV = [
+  { href: '/food/add', label: 'Add a meal' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/admin', label: 'Admin' },
+] as const;

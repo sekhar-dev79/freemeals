@@ -7,11 +7,14 @@ import { Mark } from '@/components/Mark';
 import { listMeals } from '@/lib/meals/data';
 import { DEFAULT_FILTERS, filterMeals } from '@/lib/meals/filter';
 import type { Meal } from '@/lib/meals/types';
+import { JsonLd, siteData } from '@/lib/seo/json-ld';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { SITE } from '@/lib/site';
 import { requestTime } from '@/lib/request-time';
 import { ToolCard } from '@/components/tools/ToolCard';
 import { popularTools, toolHref } from '@/lib/tools/registry';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = { ...pageMetadata({ title: 'Free meals, free tools and free help', description: 'Find free meals near you in India, and use free tools for students that run in your browser.', path: '/' }), title: { absolute: `${SITE.name}: free meals, free tools and free help` } };
 
 async function MealsNow() {
   const now = await requestTime();
@@ -45,6 +48,7 @@ async function MealsNow() {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={siteData()} />
       <div className="hub-hero">
         <div className="wrap">
           <h1>Free meals, free tools, and free help, all in one place.</h1>

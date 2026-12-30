@@ -14,7 +14,10 @@ export const test = base.extend<{ guard: void }>({
         if (url.protocol.startsWith('http') && (request.method() !== 'GET' || url.hostname !== 'localhost')) problems.push(`Sent ${request.method()} ${request.url()}`);
       });
       page.on('pageerror', (error) => problems.push(error.message));
-      page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+      page.on('console', (message) => {
+        // The Markdown preview refuses scripts, including the accessibility checker's own.
+        if (message.type() === 'error' && !message.text().startsWith("Blocked script execution in 'about:srcdoc'")) problems.push(message.text());
+      });
       await use();
       expect(problems).toEqual([]);
     },

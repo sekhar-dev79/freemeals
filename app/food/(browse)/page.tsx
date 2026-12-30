@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import { SectionHero } from '@/components/SectionHero';
 import { listMeals } from '@/lib/meals/data';
@@ -6,11 +6,12 @@ import { parseFilters } from '@/lib/meals/filter';
 import { requestTime } from '@/lib/request-time';
 import { FoodBrowser } from './FoodBrowser';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Free meals near you',
   description: 'Browse annadhanams, community kitchens and free food distributions in India by place, date and type.',
-  alternates: { canonical: '/food' },
-};
+  path: '/food',
+  image: '/og/food',
+});
 
 export default async function FoodPage({ searchParams }: PageProps<'/food'>) {
   const [params, now] = await Promise.all([searchParams, requestTime()]);
@@ -21,6 +22,7 @@ export default async function FoodPage({ searchParams }: PageProps<'/food'>) {
         <Link className="button quiet" href="/food/add">Add a meal</Link>
         <Link className="button quiet" href="/food/about">How listings are checked</Link>
       </SectionHero>
+      {/* Ad slot: "food-below-hero". Reserved and empty. Add nothing here without the owner's approval. */}
       <div className="wrap section"><FoodBrowser meals={meals} initial={parseFilters(params)} renderedAt={now} /></div>
     </>
   );

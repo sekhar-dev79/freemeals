@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { SectionHero } from '@/components/SectionHero';
 import { formatDate } from '@/lib/meals/schedule';
 import { RESOURCES, RESOURCES_CHECKED } from '@/lib/resources/list';
 import { ResourceBrowser } from './ResourceBrowser';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Free resources for students',
   description: 'Free courses, textbooks, software, research papers and scholarships, each linked to its official site.',
-  alternates: { canonical: '/resources' },
-};
+  path: '/resources',
+  image: '/og/resources',
+});
 
 export default function ResourcesPage() {
   return (

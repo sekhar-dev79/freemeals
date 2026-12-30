@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'How meal listings are checked',
   description: 'How free meals get listed on FreeMeals, what “Verified” means, and how to report a mistake.',
-  alternates: { canonical: '/food/about' },
-};
+  path: '/food/about',
+  image: '/og/food',
+});
 
 export default function FoodAboutPage() {
   return (

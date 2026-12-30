@@ -9,6 +9,7 @@ import { supabase } from '@/lib/supabase/browser';
 const PAGES = [
   ['/admin', 'Meals'],
   ['/admin/reports', 'Reports'],
+  ['/admin/messages', 'Messages'],
   ['/admin/log', 'Activity log'],
   ['/admin/security', 'Security'],
 ] as const;

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ToolCard } from '@/components/tools/ToolCard';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { CATEGORIES, toolHref, toolsIn } from '@/lib/tools/registry';
 import { TOOL_CATEGORIES, type ToolCategory } from '@/lib/tools/types';
 
@@ -11,7 +12,7 @@ export const generateStaticParams = () => CATEGORIES.map((category) => ({ catego
 export async function generateMetadata({ params }: PageProps<'/tools/[category]'>): Promise<Metadata> {
   const category = (await params).category as ToolCategory;
   const { name, description } = TOOL_CATEGORIES[category] ?? notFound();
-  return { title: `Free ${name === 'PDF' || name === 'Code and maths' ? name : name.toLowerCase()} tools`, description: `${description} Free, with no sign-up, and your files stay on your device.`, alternates: { canonical: `/tools/${category}` } };
+  return pageMetadata({ title: `Free ${name === 'PDF' || name === 'Code and maths' ? name : name.toLowerCase()} tools`, description: `${description} Free, with no sign-up, and your files stay on your device.`, path: `/tools/${category}`, image: '/og/tools' });
 }
 
 export default async function CategoryPage({ params }: PageProps<'/tools/[category]'>) {

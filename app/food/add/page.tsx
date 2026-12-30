@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { istDate } from '@/lib/meals/schedule';
 import { requestTime } from '@/lib/request-time';
 import { AddMealForm } from './AddMealForm';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Add a free meal',
   description: 'Tell people about an annadhanam, community kitchen or food distribution that is open to everyone.',
-  alternates: { canonical: '/food/add' },
-};
+  path: '/food/add',
+  image: '/og/food',
+});
 
 export default async function AddMealPage() {
   const today = istDate(await requestTime());

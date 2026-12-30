@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { TOOLS, CATEGORIES, toolHref, toolLinks } from '@/lib/tools/registry';
 import { ToolCard } from '@/components/tools/ToolCard';
 import { TOOL_CATEGORIES } from '@/lib/tools/types';
 import { ToolIndex } from './ToolIndex';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Free tools for students',
   description: `${TOOLS.length} free tools for students: PDF, image, text and more. They run in your browser, so your files stay on your device.`,
-  alternates: { canonical: '/tools' },
-};
+  path: '/tools',
+  image: '/og/tools',
+});
 
 export default function ToolsPage() {
   return (
