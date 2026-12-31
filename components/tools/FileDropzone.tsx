@@ -3,6 +3,7 @@
 import { FilePlus2 } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { formatBytes } from '@/lib/processing/files';
+import { collect } from '@/lib/tools/chain';
 
 export interface FileKind {
   /** For the file picker, for example ".pdf,application/pdf". */
@@ -24,7 +25,7 @@ export function FileDropzone({ kind, maxMb, multiple = false, compact = false, o
   const [error, setError] = useState('');
   const article = /^[aeiou]/i.test(kind.label) ? 'an' : 'a';
 
-  function take(list: FileList | null) {
+  function take(list: Iterable<File> | null) {
     const files = [...(list ?? [])];
     if (!files.length) return;
     const wrong = files.filter((file) => !matches(file, kind.accept));
@@ -40,8 +41,22 @@ export function FileDropzone({ kind, maxMb, multiple = false, compact = false, o
   }
   useEffect(() => {
     // On a slow connection a file can be chosen before this code has loaded. Pick it up now.
-    if (input.current?.files?.length) take(input.current.files);
+    if (input.current?.files?.length) return take(input.current.files);
+    const handed = collect();
+    if (handed) take(handed);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the page starts
+  }, []);
+  // Ctrl+V works too, except while typing in a box.
+  const latest = useRef(take);
+  useEffect(() => { latest.current = take; });
+  useEffect(() => {
+    const paste = (event: ClipboardEvent) => {
+      if (!event.clipboardData?.files.length || (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA)$/.test(event.target.tagName) && event.target.getAttribute('type') !== 'file')) return;
+      event.preventDefault();
+      latest.current(event.clipboardData.files);
+    };
+    document.addEventListener('paste', paste);
+    return () => document.removeEventListener('paste', paste);
   }, []);
   function drop(event: DragEvent) {
     event.preventDefault();
@@ -54,7 +69,7 @@ export function FileDropzone({ kind, maxMb, multiple = false, compact = false, o
         <input ref={input} id={id} type="file" className="visually-hidden" accept={kind.accept} multiple={multiple} aria-describedby={`${id}-error`} onChange={(event) => { take(event.target.files); event.target.value = ''; }} />
         <FilePlus2 size={compact ? 22 : 34} aria-hidden="true" />
         <span className="dropzone-label">{compact ? `Add more ${kind.label}s` : multiple ? `Choose ${kind.label} files` : `Choose ${article} ${kind.label}${kind.label === 'picture' ? '' : ' file'}`}</span>
-        {!compact && <span className="hint">or drop {multiple ? 'them' : 'it'} here. {multiple ? 'They stay' : 'It stays'} on your device.</span>}
+        {!compact && <span className="hint">or drop or paste {multiple ? 'them' : 'it'} here. {multiple ? 'They stay' : 'It stays'} on your device.</span>}
       </label>
       <p className="error" id={`${id}-error`} role="alert">{error}</p>
     </div>

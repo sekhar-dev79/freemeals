@@ -40,8 +40,38 @@ const AUDIO_ONLY = ['-map', '0:a:0', '-vn', '-map_metadata', '0'];
 export const audioArgs = (input: string, output: string, format: AudioFormat, { bitrate = '192k', range, filter }: { bitrate?: string; range?: Range; filter?: string } = {}) => [
   ...(range ? seek(range) : []), '-i', input, ...AUDIO_ONLY, ...(filter ? ['-af', filter] : []), ...AUDIO_FORMATS[format].codec(bitrate), output,
 ];
-/** Evens out loudness to a target in LUFS, the unit broadcasters use. */
-export const loudnessFilter = (target: number) => `loudnorm=I=${target}:TP=-1.5:LRA=11,aresample=44100`;
+const LIMITER = 'alimiter=limit=0.8:level=false:attack=5:release=60';
+/**
+ * Lifts quiet passages towards the loud ones. The first gain brings any recording to the same
+ * starting level, and the last setting leaves near-silence alone so that hiss isn't lifted too.
+ */
+const evenFilter = (measured: number) => `volume=${(-20 - measured).toFixed(2)}dB,dynaudnorm=f=250:g=9:p=0.6:m=25:r=0.15:t=0.01`;
+
+/**
+ * Finds the filter that brings a recording to an exact loudness in LUFS, the unit broadcasters
+ * use. Tools that adjust as they go can miss by 3 units, so this measures, corrects and measures again.
+ */
+export async function planLoudness(target: number, measure: (filter?: string) => Promise<number>, corrections = 2): Promise<{ filter: string; before: number; after: number }> {
+  const before = await measure();
+  if (!(before > -69)) throw new ToolError('This recording is silent, or nearly so.');
+  const even = evenFilter(before);
+  let gain = target - (await measure(even));
+  const build = () => `${even},volume=${gain.toFixed(2)}dB,${LIMITER}`;
+  let best = { filter: build(), after: await measure(build()) };
+  for (let i = 0; i < corrections && Math.abs(target - best.after) > 0.2; i++) {
+    gain += target - best.after;
+    const next = { filter: build(), after: await measure(build()) };
+    // The limiter can only do so much. Stop when more gain no longer helps.
+    if (Math.abs(target - next.after) >= Math.abs(target - best.after)) break;
+    best = next;
+  }
+  return { ...best, before };
+}
+/** Reads the result FFmpeg's loudness meter prints. */
+export function readLoudness(log: string[]): number {
+  const found = log.join('\n').match(/Integrated loudness:\s+I:\s+(-?[\d.]+|-inf|nan) LUFS/);
+  return found ? Number(found[1]!.replace('-inf', '-Infinity')) : NaN;
+}
 export const speedFilter = (speed: number) => `atempo=${speed}`;
 
 export const trimVideoArgs = (input: string, output: string, range: Range, exact: boolean) => [

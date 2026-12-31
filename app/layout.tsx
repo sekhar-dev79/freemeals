@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { Navigation } from '@/components/Navigation';
 import { SITE } from '@/lib/site';
+import { THEMES, themeCss, themeScript } from '@/lib/themes';
 import './globals.css';
 
 // One type family across three scripts, because organisers write names in Telugu and Hindi too.
@@ -21,17 +22,15 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#11161f' },
+    { media: '(prefers-color-scheme: light)', color: THEMES.thali.bg[0] },
+    { media: '(prefers-color-scheme: dark)', color: THEMES.thali.bg[1] },
   ],
 };
-
-// Runs before the first paint so the page never flashes the wrong theme.
-const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={`${latin.variable} ${telugu.variable} ${devanagari.variable}`} suppressHydrationWarning>
+      <head><style dangerouslySetInnerHTML={{ __html: themeCss() }} /></head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a className="skip-link" href="#main">Skip to content</a>

@@ -8,7 +8,7 @@ import { speedFilter } from '@/lib/processing/media';
 export default function Speed() {
   const [speed, setSpeed] = useState(1.25);
   return (
-    <AudioEffect filter={speedFilter(speed)} suffix={`${speed}x`} action="Change the speed">
+    <AudioEffect settings={String(speed)} plan={() => ({ filter: speedFilter(speed) })} suffix={`${speed}x`} action="Change the speed">
       <RangeField label="Speed" value={speed} onChange={setSpeed} min={0.5} max={2} step={0.05} unit="×" />
     </AudioEffect>
   );

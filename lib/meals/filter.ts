@@ -8,8 +8,10 @@ export interface MealFilters {
   /** '' = current and upcoming, 'now', 'today', 'tomorrow', 'past', or a YYYY-MM-DD date. */
   when: string;
   sort: 'soonest' | 'nearest' | 'newest';
+  /** Kilometres. 0 means any distance. Only used once a location is known. */
+  within: number;
 }
-export const DEFAULT_FILTERS: MealFilters = { q: '', kind: '', when: '', sort: 'soonest' };
+export const DEFAULT_FILTERS: MealFilters = { q: '', kind: '', when: '', sort: 'soonest', within: 0 };
 
 export function parseFilters(params: Record<string, string | string[] | undefined>): MealFilters {
   const get = (key: string) => (typeof params[key] === 'string' ? params[key] : '');
@@ -21,6 +23,7 @@ export function parseFilters(params: Record<string, string | string[] | undefine
     when: /^(now|today|tomorrow|past|\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))$/.test(when) ? when : '',
     // "Nearest" needs a location, which is never kept, so it can't come from a link.
     sort: get('sort') === 'newest' ? 'newest' : 'soonest',
+    within: 0,
   };
 }
 
@@ -49,7 +52,8 @@ export function filterMeals(meals: Meal[], filters: MealFilters, now: number, ne
       occurrence: nextOccurrence(meal, now),
       distance: near ? distanceKm(near, meal) : undefined,
     }))
-    .filter(({ meal, occurrence }) => {
+    .filter(({ meal, occurrence, distance }) => {
+      if (filters.within && distance !== undefined && distance > filters.within) return false;
       if (filters.kind && meal.kind !== filters.kind) return false;
       if (filters.when === '' && occurrence.state === 'ended') return false;
       if (filters.when === 'now' && occurrence.state !== 'active') return false;

@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function ResourcesPage() {
   return (
     <div data-accent="resources">
-      <SectionHero title="Free resources" intro={`${RESOURCES.length} places to learn, read, build and get support without paying. Every link goes to the official site.`} />
+      <SectionHero section="resources" title="Free resources" intro={`${RESOURCES.length} places to learn, read, build and get support without paying. Every link goes to the official site.`} />
       <div className="wrap section">
         <ResourceBrowser />
         <p className="muted" style={{ marginTop: '2rem' }}>

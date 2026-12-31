@@ -1,3 +1,4 @@
+import type { SearchItem } from '../search';
 import { CALCULATOR_TOOLS } from './defs/calculators';
 import { DEVELOPER_TOOLS } from './defs/developer';
 import { DOCUMENT_TOOLS } from './defs/documents';
@@ -29,13 +30,6 @@ export function relatedTools(tool: Tool): Tool[] {
   return TOOLS.filter((other) => other.id !== tool.id).map((other) => [other, score(other)] as const).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([other]) => other);
 }
 
-/** The small part of the registry that search needs in the browser. */
-export interface ToolLink {
-  href: string;
-  name: string;
-  description: string;
-  category: string;
-  keywords: string;
-}
-export const toolLinks = (): ToolLink[] =>
-  TOOLS.map((tool) => ({ href: toolHref(tool), name: tool.name, description: tool.description, category: TOOL_CATEGORIES[tool.category].name, keywords: tool.keywords.join(' ') }));
+/** What the searches need to know about each tool. */
+export const toolLinks = (): SearchItem[] =>
+  TOOLS.map((tool) => ({ href: toolHref(tool), name: tool.name, kind: TOOL_CATEGORIES[tool.category].name, text: `${tool.description} ${tool.keywords.join(' ')}` }));

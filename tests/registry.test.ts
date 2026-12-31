@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TOOLS, popularTools, relatedTools, toolLinks } from '@/lib/tools/registry';
-import { searchTools } from '@/lib/tools/search';
+import { nearlySame, search } from '@/lib/search';
 import { RESOURCES } from '@/lib/resources/list';
 
 describe('tool registry', () => {
@@ -23,7 +23,12 @@ describe('tool registry', () => {
     }
     expect(popularTools().every(Boolean)).toBe(true);
   });
-  it.each([['shrink photo', 'Compress image'], ['cgpa', 'CGPA to percentage'], ['wifi', 'QR code generator'], ['exif', 'Remove photo metadata']])('finds “%s”', (query, name) => expect(searchTools(toolLinks(), query)[0]?.name).toBe(name));
+  it('forgives one wrong letter and no more', () => {
+    for (const [a, b] of [['merge', 'merg'], ['merge', 'mrege'], ['merge', 'marge'], ['merge', 'mergee'], ['a', 'a']] as const) expect([a, b, nearlySame(a, b)]).toEqual([a, b, true]);
+    for (const [a, b] of [['merge', 'mr'], ['merge', 'mxrgx'], ['abc', 'cba']] as const) expect([a, b, nearlySame(a, b)]).toEqual([a, b, false]);
+    expect(search(toolLinks(), 'qwerty')).toEqual([]);
+  });
+  it.each([['shrink photo', 'Compress image'], ['cgpa', 'CGPA to percentage'], ['wifi', 'QR code generator'], ['exif', 'Remove photo metadata'], ['merge', 'Merge PDF'], ['comprss imgae', 'Compress image'], ['calclator', 'Scientific calculator'], ['atendance', 'Attendance calculator']])('finds “%s”', (query, name) => expect(search(toolLinks(), query)[0]?.name).toBe(name));
 });
 
 it('resources are unique and use https', () => {

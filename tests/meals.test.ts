@@ -30,12 +30,16 @@ describe('filterMeals', () => {
     expect(ids({ kind: 'distribution' })).toEqual(['3']);
     expect(ids({ q: '  GUNTUR 522001 ' })).toEqual(['3']);
   });
+  it('limits by distance, once a location is known', () => {
+    expect(ids({ within: 50 }, { latitude: 16.3, longitude: 80.4 })).toEqual(['3']);
+    expect(ids({ within: 50 })).toHaveLength(3);
+  });
   it('sorts by distance', () => expect(ids({ sort: 'nearest' }, { latitude: 16.3, longitude: 80.4 })[0]).toBe('3'));
 });
 
 describe('filter links', () => {
   it('round-trips', () => {
-    const filters = { q: 'a&b', kind: 'other', when: 'today', sort: 'newest' } as const;
+    const filters = { q: 'a&b', kind: 'other', when: 'today', sort: 'newest', within: 0 } as const;
     expect(parseFilters(Object.fromEntries(new URLSearchParams(filtersToQuery(filters))))).toEqual(filters);
   });
   it('ignores bad values and never carries a location sort', () => {

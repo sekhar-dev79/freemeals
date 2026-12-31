@@ -1,13 +1,19 @@
 'use client';
 
-import { Flag, Share2 } from 'lucide-react';
+import { Bookmark, CalendarPlus, Flag, Share2 } from 'lucide-react';
 import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { Dialog } from '@/components/Dialog';
 import { Honeypot } from '@/components/Honeypot';
+import { useSavedMeals } from '@/components/useSavedMeals';
+import { saveFile } from '@/lib/processing/files';
+import { mealCalendar } from '@/lib/meals/calendar';
 import { reportMeal, type FormResult } from '@/lib/meals/actions';
-import { REPORT_REASONS } from '@/lib/meals/types';
+import { REPORT_REASONS, type Meal } from '@/lib/meals/types';
 
-export function MealActions({ id, title }: { id: string; title: string }) {
+export function MealActions({ meal, ended }: { meal: Meal; ended: boolean }) {
+  const { id, title } = meal;
+  const { saved, toggle } = useSavedMeals();
+  const isSaved = saved.includes(id);
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState<FormResult<'reason' | 'description'>>();
   const [toast, setToast] = useState('');
@@ -45,6 +51,8 @@ export function MealActions({ id, title }: { id: string; title: string }) {
 
   return (
     <>
+      {!ended && <button type="button" className="button quiet" onClick={() => saveFile({ name: 'meal.ics', blob: new Blob([mealCalendar(meal, window.location.href, Date.now())], { type: 'text/calendar' }) })}><CalendarPlus size={20} aria-hidden="true" />Add to calendar</button>}
+      <button type="button" className="button quiet" aria-pressed={isSaved} onClick={() => { toggle(id); setToast(isSaved ? 'Removed from your saved meals' : 'Saved on this device'); }}><Bookmark size={20} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />{isSaved ? 'Saved' : 'Save'}</button>
       <button type="button" className="button quiet" onClick={share}><Share2 size={20} aria-hidden="true" />Share</button>
       <button type="button" className="button quiet" onClick={() => { setResult(undefined); setOpen(true); }}><Flag size={20} aria-hidden="true" />Report a problem</button>
       <div className="toast" role="status">{toast}</div>

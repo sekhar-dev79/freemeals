@@ -61,7 +61,7 @@ export default async function MealPage({ params }: PageProps<'/food/[id]'>) {
       {!meal.closed && <p className="notice"><strong>Confirm timings with the organiser before you go.</strong></p>}
       {meal.closed ? <Link className="button" href="/food" style={{ justifySelf: 'start' }}>Find another meal</Link> : <div className="button-row">
         <a className="button" href={directionsUrl(meal)} target="_blank" rel="noreferrer"><Directions size={20} aria-hidden="true" />Get directions</a>
-        <MealActions id={meal.id} title={meal.title} />
+        <MealActions meal={meal} ended={state === 'ended'} />
       </div>}
     </article>
   );
