@@ -5,6 +5,7 @@ import { TOOL_CATEGORIES, type Tool } from '@/lib/tools/types';
 import { ToolCard } from './ToolCard';
 import { ToolFrame } from './ToolFrame';
 import { ToolRunner } from './ToolRunner';
+import { ToolTracker } from './ToolTracker';
 
 /** The layout every tool page shares. */
 export function ToolShell({ tool }: { tool: Tool }) {
@@ -16,6 +17,7 @@ export function ToolShell({ tool }: { tool: Tool }) {
         </nav>
         <div className="tool-title">
           <h1>{tool.name}</h1>
+          <ToolTracker id={tool.id} />
           <span className="badge"><MonitorCheck size={18} aria-hidden="true" />Runs in your browser</span>
         </div>
         <p>{tool.description}</p>

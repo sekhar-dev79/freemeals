@@ -17,11 +17,12 @@ export default function PrivacyPage() {
 
         <h2>The tools</h2>
         <p>Files you open in a tool are processed by your own browser. They are never uploaded to us or to anyone else. Text you paste is treated the same way.</p>
-        <p>Flashcards, your to-do list and your choice of light or dark mode are saved in your browser’s storage, on your device. We can’t see them. Clearing this site’s data in your browser removes them.</p>
+        <p>Flashcards, your to-do list, favourite and recent tools, saved meals and your choice of colours are saved in your browser’s storage, on your device. We can’t see them. Clearing this site’s data in your browser removes them.</p>
         <p>The voice recorder asks to use your microphone. The recording stays on the page until you download it or leave.</p>
 
         <h2>Finding meals</h2>
         <p>If you choose “Find meals near me”, your browser works out the distances itself. Your location isn’t sent to us, saved, or put in the page address.</p>
+        <p>If you open the map view, its pictures come from OpenStreetMap. Like any website, it can then see your internet address and the area shown on the map, which may be where you are. The list view doesn’t contact it.</p>
         <p>Map and directions links open Google Maps, which has its own privacy policy. We don’t collect anything about people who go to a meal.</p>
 
         <h2>When you add a meal</h2>

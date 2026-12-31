@@ -18,9 +18,11 @@ export default async function FoodPage({ searchParams }: PageProps<'/food'>) {
   const meals = await listMeals();
   return (
     <>
-      <SectionHero title="Free meals" intro="Annadhanams, community kitchens and food distributions that are open to everyone.">
-        <Link className="button quiet" href="/food/add">Add a meal</Link>
-        <Link className="button quiet" href="/food/about">How listings are checked</Link>
+      <SectionHero section="food" title="Free meals" intro="Annadhanams, community kitchens and food distributions that are open to everyone.">
+        <div className="button-row">
+          <Link className="button" href="/food/add">Add a meal</Link>
+          <Link className="button quiet" href="/food/about">How listings are checked</Link>
+        </div>
       </SectionHero>
       {/* Ad slot: "food-below-hero". Reserved and empty. Add nothing here without the owner's approval. */}
       <div className="wrap section"><FoodBrowser meals={meals} initial={parseFilters(params)} renderedAt={now} /></div>

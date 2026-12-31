@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { NAV, SITE } from '@/lib/site';
+import { AppearanceMenu } from './AppearanceMenu';
 import { Mark } from './Mark';
-import { ThemeToggle } from './ThemeToggle';
+import { SiteSearch } from './SiteSearch';
 
 const Wordmark = ({ onClick }: { onClick?: () => void }) => (
   <Link href="/" className="wordmark" onClick={onClick}><Mark />{SITE.name}</Link>
@@ -18,9 +19,7 @@ export function Navigation() {
   const close = () => drawer.current?.close();
   const links = NAV.map(({ href, label, accent }) => (
     <li key={href}>
-      <Link href={href} data-accent={accent} onClick={close} aria-current={pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'true' : undefined}>
-        {label}
-      </Link>
+      <Link href={href} data-accent={accent} onClick={close} aria-current={pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'true' : undefined}>{label}</Link>
     </li>
   ));
   return (
@@ -28,7 +27,8 @@ export function Navigation() {
       <div className="wrap">
         <Wordmark />
         <nav aria-label="Main"><ul className="nav-links">{links}</ul></nav>
-        <ThemeToggle />
+        <SiteSearch />
+        <AppearanceMenu />
         <button type="button" className="icon-button menu-button" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} aria-label="Open menu"><Menu /></button>
       </div>
       <dialog ref={drawer} className="drawer" aria-label="Menu">

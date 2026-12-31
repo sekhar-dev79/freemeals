@@ -1,13 +1,17 @@
 'use client';
 
-import { Download, RotateCcw } from 'lucide-react';
+import { ArrowRight, Download, RotateCcw } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 import { formatBytes, saveFile, zipFiles, type OutputFile } from '@/lib/processing/files';
+import { handOver, nextSteps } from '@/lib/tools/chain';
 import { useStartOver } from './ToolFrame';
 
 /** The finished files, with download and "Start over". Screen readers hear when it appears. */
 export function ResultPanel({ files, zipName, children }: { files: OutputFile[]; zipName?: string; children?: ReactNode }) {
   const startOver = useStartOver();
+  const router = useRouter();
+  const steps = nextSteps(files, usePathname());
   const [zipping, setZipping] = useState(false);
   const only = files.length === 1 ? files[0] : undefined;
   async function saveAll() {
@@ -32,6 +36,12 @@ export function ResultPanel({ files, zipName, children }: { files: OutputFile[];
           : <button type="button" className="button" onClick={saveAll} disabled={zipping}><Download size={20} aria-hidden="true" />{zipping ? 'Preparing…' : 'Download all as ZIP'}</button>}
         <button type="button" className="button quiet" onClick={startOver}><RotateCcw size={20} aria-hidden="true" />Start over</button>
       </div>
+      {steps.length > 0 && (
+        <div className="next-steps" role="group" aria-label="Carry on with this file">
+          <span>Carry on with {only ? 'this file' : 'these files'}:</span>
+          {steps.map(({ href, label }) => <button key={href} type="button" className="chip" onClick={() => { handOver(files); router.push(href); }}>{label}<ArrowRight size={16} aria-hidden="true" /></button>)}
+        </div>
+      )}
     </section>
   );
 }

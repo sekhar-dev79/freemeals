@@ -92,8 +92,13 @@ supabase/          database migrations
 tests/             unit tests
 ```
 
-All dates and times are Indian Standard Time (`lib/meals/schedule.ts`). Colours, type and spacing are tokens at the top of
+All dates and times are Indian Standard Time (`lib/meals/schedule.ts`). Type and spacing are tokens at the top of
 `app/globals.css`.
+
+## Colour themes
+
+Visitors choose from the themes in `lib/themes.ts`, each with a light and a dark version. To add one, copy a theme there and change
+its colours. `npm test` fails if any text would be hard to read or two sections would look alike.
 
 ## Add a tool
 
@@ -103,6 +108,8 @@ All dates and times are Indian Standard Time (`lib/meals/schedule.ts`). Colours,
    `TaskStatus` for progress and errors, and `ResultPanel` for downloads.
 4. Add the screen to `components/tools/ToolRunner.tsx`. A test fails if you forget.
 5. Add a test to `e2e/` that runs the tool on a real file and checks the output.
+
+A finished file can be carried straight into another tool. `lib/tools/chain.ts` lists which tools suit which kind of file.
 
 Tools must never send a file or its contents anywhere. The browser tests fail if one tries.
 

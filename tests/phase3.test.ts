@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cleanCsv, csvToJson, jsonToCsv, readCsv, writeCsv } from '@/lib/processing/csv';
-import { explainFailure, formatOf, formatTime, noteName, parseTime, peaks } from '@/lib/processing/media';
+import { explainFailure, formatOf, formatTime, noteName, parseTime, peaks, planLoudness, readLoudness } from '@/lib/processing/media';
 
 describe('times', () => {
   it.each([['3.5', 3.5], ['1:05', 65], ['1:02:03.5', 3723.5], ['90', 90], ['1:75', undefined], ['', undefined], ['a', undefined]])('%s', (text, seconds) => expect(parseTime(text)).toBe(seconds));
@@ -42,4 +42,22 @@ describe('CSV', () => {
     const none = cleanCsv([['a'], ['1']], { trim: false, emptyRows: false, emptyColumns: false, duplicates: false, tidyHeadings: false });
     expect([writeCsv(none.rows), none.notes]).toEqual(['a\r\n1', []]);
   });
+});
+
+describe('loudness', () => {
+  it('reads the meter', () => {
+    expect(readLoudness(['Summary:', '', '  Integrated loudness:', '    I:         -23.4 LUFS', '    Threshold: -33.9 LUFS'])).toBe(-23.4);
+    expect(readLoudness(['nothing'])).toBeNaN();
+  });
+  it('corrects itself until it is on target', async () => {
+    // A recording whose limiter swallows part of any gain above 5 dB.
+    const measure = async (filter = '') => {
+      const gain = Number([...filter.matchAll(/volume=(-?[\d.]+)dB/g)].slice(1).at(-1)?.[1] ?? NaN);
+      return !filter ? -30 : Number.isNaN(gain) ? -24 : -24 + Math.min(gain, 5) + Math.max(0, gain - 5) * 0.7;
+    };
+    const plan = await planLoudness(-14, measure, 6);
+    expect(plan.before).toBe(-30);
+    expect(Math.abs(plan.after + 14)).toBeLessThan(0.3);
+  });
+  it('explains silence', async () => { await expect(planLoudness(-16, async () => -Infinity)).rejects.toThrow('silent'); });
 });

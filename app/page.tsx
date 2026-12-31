@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ListingCard, ListingSkeletons } from '@/components/ListingCard';
-import { Mark } from '@/components/Mark';
+import { HeroSearch } from '@/components/HeroSearch';
+import { Mark, type Section } from '@/components/Mark';
+import { RESOURCES } from '@/lib/resources/list';
 import { listMeals } from '@/lib/meals/data';
 import { DEFAULT_FILTERS, filterMeals } from '@/lib/meals/filter';
 import type { Meal } from '@/lib/meals/types';
@@ -12,7 +14,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { SITE } from '@/lib/site';
 import { requestTime } from '@/lib/request-time';
 import { ToolCard } from '@/components/tools/ToolCard';
-import { popularTools, toolHref } from '@/lib/tools/registry';
+import { TOOLS, popularTools, toolHref } from '@/lib/tools/registry';
 
 export const metadata: Metadata = { ...pageMetadata({ title: 'Free meals, free tools and free help', description: 'Find free meals near you in India, and use free tools for students that run in your browser.', path: '/' }), title: { absolute: `${SITE.name}: free meals, free tools and free help` } };
 
@@ -45,32 +47,39 @@ async function MealsNow() {
   return <ul className="listing-grid">{active.map((result) => <li key={result.meal.id}><ListingCard {...result} now={now} /></li>)}</ul>;
 }
 
+const SECTIONS: { section: Section; href: string; title: string; text: string; action: string; links: [label: string, href: string][] }[] = [
+  { section: 'food', href: '/food', title: 'Find free meals near you', text: 'Annadhanams, community kitchens and food distributions that anyone can join.', action: 'Browse meals', links: [['Meals today', '/food?when=today'], ['Add a meal', '/food/add'], ['How we check', '/food/about']] },
+  { section: 'tools', href: '/tools', title: 'Free tools for students', text: `${TOOLS.length} tools that run on your own device. No sign-up, no uploads.`, action: 'See the tools', links: [['PDF', '/tools/pdf'], ['Images', '/tools/image'], ['Calculators', '/tools/calculators'], ['Study', '/tools/study']] },
+  { section: 'resources', href: '/resources', title: 'Free resources', text: `${RESOURCES.length} official sites for courses, books, software and scholarships.`, action: 'Browse resources', links: [['Books', '/resources#books'], ['Courses', '/resources#courses'], ['Scholarships', '/resources#support']] },
+];
+
 export default function HomePage() {
   return (
-    <>
+    <div className="hub">
       <JsonLd data={siteData()} />
       <div className="hub-hero">
         <div className="wrap">
-          <h1>Free meals, free tools, and free help, all in one place.</h1>
-          <Mark className="plate" size={320} />
+          <div>
+            <h1>Free meals, free tools, and free help, all in one place.</h1>
+            <HeroSearch />
+            <ul className="quick" aria-label="Popular">
+              {([['Compress a photo', '/tools/image/compress'], ['Merge PDFs', '/tools/pdf/merge'], ['Meals today', '/food?when=today'], ['Work out CGPA', '/tools/calculators/gpa']] as const).map(([label, href]) => <li key={href}><Link className="chip" href={href}>{label}</Link></li>)}
+            </ul>
+          </div>
+          <Mark className="plate" size={340} />
         </div>
       </div>
       <div className="wrap doors">
-        <Link href="/food" className="door" data-accent="food">
-          <h2>Find free meals near you</h2>
-          <p>Annadhanams, community kitchens and food distributions that anyone can join.</p>
-          <span className="door-go">Browse meals <ArrowRight aria-hidden="true" /></span>
-        </Link>
-        <Link href="/tools" className="door" data-accent="tools">
-          <h2>Free tools for students</h2>
-          <p>PDF, image, study and maths tools that run on your own device, with no sign-up.</p>
-          <span className="door-go">See the tools <ArrowRight aria-hidden="true" /></span>
-        </Link>
-        <Link href="/resources" className="door slim" data-accent="resources">
-          <h2>Free resources</h2>
-          <p>Courses, textbooks, software and scholarships from official sites, picked and checked.</p>
-          <span className="door-go">Browse resources <ArrowRight aria-hidden="true" /></span>
-        </Link>
+        {SECTIONS.map(({ section, href, title, text, action, links }) => (
+          <section key={section} className={`door door-${section}`} data-accent={section}>
+            <div className="door-main">
+              <h2><Link href={href}>{title}</Link></h2>
+              <p>{text}</p>
+              <span className="door-go" aria-hidden="true">{action} <ArrowRight /></span>
+            </div>
+            <ul>{links.map(([label, to]) => <li key={to}><Link href={to}>{label}</Link></li>)}</ul>
+          </section>
+        ))}
       </div>
       <section className="wrap section" data-accent="food" aria-labelledby="now">
         <div className="section-head">
@@ -79,7 +88,7 @@ export default function HomePage() {
         </div>
         <Suspense fallback={<ListingSkeletons />}><MealsNow /></Suspense>
       </section>
-      <section className="wrap section" data-accent="tools" aria-labelledby="tools" style={{ paddingTop: 0 }}>
+      <section className="wrap section" data-accent="tools" aria-labelledby="tools">
         <div className="section-head">
           <h2 id="tools">Popular tools</h2>
           <Link className="text-link" href="/tools">All tools</Link>
@@ -88,16 +97,19 @@ export default function HomePage() {
           {popularTools().map((tool) => <li key={tool.id}><ToolCard tool={tool} href={toolHref(tool)} /></li>)}
         </ul>
       </section>
-      <section className="wrap section" aria-labelledby="what" style={{ paddingTop: 0 }}>
-        <div className="prose">
-          <h2 id="what">What is FreeMeals?</h2>
-          <p>
-            A public site for things that should be easy to find and cost nothing. People share meals that are open to
-            everyone, and an admin checks each one before it appears. You don’t need an account to use any of it.
-          </p>
-          <p><Link className="text-link" href="/about">More about the site</Link></p>
+      <section className="about-band" aria-labelledby="what">
+        <div className="wrap">
+          <div>
+            <h2 id="what">What is FreeMeals?</h2>
+            <p>A public site for things that should be easy to find and cost nothing. <Link className="text-link" href="/about">More about the site</Link></p>
+          </div>
+          <dl>
+            <div><dt>Meals are checked</dt><dd>People suggest meals that are open to everyone. An admin reviews each one before it appears.</dd></div>
+            <div><dt>Files stay with you</dt><dd>The tools work inside your browser, so nothing you open is uploaded.</dd></div>
+            <div><dt>Nothing to join</dt><dd>There are no accounts, adverts or tracking.</dd></div>
+          </dl>
         </div>
       </section>
-    </>
+    </div>
   );
 }

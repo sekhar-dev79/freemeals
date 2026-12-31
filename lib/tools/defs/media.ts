@@ -39,11 +39,12 @@ export const AUDIO_TOOLS: ToolDefinition[] = [
     steps: ['Add an audio file.', 'Choose how loud it should be.', 'Listen to both versions, then download.'],
     faq: [
       ['How is this different from turning the volume up?', 'It lifts quiet parts more than loud ones, and stops loud parts from crackling.'],
-      ['Will it remove background noise?', 'No. Hiss gets louder along with the voice. Recording closer to the speaker helps most.'],
+      ['What is LUFS?', 'The unit broadcasters use for how loud something sounds. −14 is loud and −23 is quiet. The tool measures your file before and after.'],
+      ['Will it remove background noise?', 'No. Silent gaps are left alone, but noise behind a quiet voice gets louder with it. Recording closer to the speaker helps most.'],
       ['Which level should I choose?', 'Standard suits speech. Loud matches the level music apps aim for.'],
-      PRIVATE, SLOW,
+      PRIVATE,
     ],
-    limits: `Audio up to 200 MB. ${ENGINE}`,
+    limits: `Audio up to 200 MB. Each file is measured several times, so allow a few minutes for long recordings. ${ENGINE}`,
   },
   {
     category: 'audio', slug: 'speed', name: 'Audio speed changer', icon: Gauge,
