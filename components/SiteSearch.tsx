@@ -64,7 +64,10 @@ export function SiteSearch() {
   const text = query.trim();
   const found = items ? (text ? search(items, text).slice(0, SHOWN) : START.flatMap((href) => items.find((item) => item.href === href) ?? [])) : [];
   // Meal listings change all the time, so they are searched on their own page.
-  const results: SearchItem[] = text ? [...found, { href: `/food?q=${encodeURIComponent(text)}`, name: `Look for meals in “${text}”`, kind: 'Meals', text: '' }] : found;
+  // They are offered only once the rest has loaded, or a quick Enter would go to the wrong place.
+  const results: SearchItem[] = text && (items || failed) ? [...found, { href: `/food?q=${encodeURIComponent(text)}`, name: `Look for meals in “${text}”`, kind: 'Meals', text: '' }] : found;
+  /** Starts loading as soon as someone reaches for the search. */
+  const prepare = () => void loadIndex().catch(() => {});
 
   function go(item?: SearchItem) {
     if (!item) return;
@@ -84,7 +87,7 @@ export function SiteSearch() {
   }
   return (
     <>
-      <button type="button" className="search-button" onClick={open} aria-haspopup="dialog" aria-keyshortcuts="Control+K"><Search size={20} aria-hidden="true" /><span>Search</span><kbd aria-hidden="true" /></button>
+      <button type="button" className="search-button" onClick={open} onPointerEnter={prepare} onFocus={prepare} aria-haspopup="dialog" aria-keyshortcuts="Control+K"><Search size={20} aria-hidden="true" /><span>Search</span><kbd aria-hidden="true" /></button>
       <dialog ref={dialog} className="dialog palette" aria-label="Search" onClick={(event) => event.target === dialog.current && dialog.current.close()}>
         <div className="palette-body">
           <div className="palette-input">
